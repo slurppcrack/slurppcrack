@@ -49,7 +49,7 @@ public static class UnattendBuilder
                             SpecializeCommands(p).Select((cmd, i) =>
                                 new XElement(Ns + "RunSynchronousCommand",
                                     new XAttribute(Wcm + "action", "add"),
-                                    E("Order", i + 1),
+                                    E("Order", (i + 1).ToString()),
                                     E("Path", cmd)))))),
 
                 new XElement(Ns + "settings", new XAttribute("pass", "oobeSystem"),
