@@ -34,7 +34,7 @@ public sealed class BuildPipeline
     {
         Validate(p);
         if (Live && !IsAdministrator())
-            throw new InvalidOperationException("Запустите Hell Tweaks от имени администратора.");
+            throw new InvalidOperationException("Запустите Hell Create Windows от имени администратора.");
 
         string isoDir = Path.Combine(p.WorkDir, "iso");
         string mountDir = Path.Combine(p.WorkDir, "mount");
@@ -162,7 +162,7 @@ public sealed class BuildPipeline
             DeleteIfExists(p.OutputIso);
         }
         await _run.RunAsync(OscdImgPath,
-            $"-m -o -u2 -udfver102 -lHELLTWEAKS -bootdata:2#p0,e,b\"{etfs}\"#pEF,e,b\"{efisys}\" \"{isoDir}\" \"{p.OutputIso}\"",
+            $"-m -o -u2 -udfver102 -lHCW -bootdata:2#p0,e,b\"{etfs}\"#pEF,e,b\"{efisys}\" \"{isoDir}\" \"{p.OutputIso}\"",
             ct);
 
         if (Live && File.Exists(p.OutputIso))
@@ -238,8 +238,8 @@ public sealed class BuildPipeline
 
         string ext = Path.GetExtension(p.WallpaperPath).ToLowerInvariant();
         string fileName = "wallpaper" + ext;
-        string destDir = Path.Combine(mountDir, "Windows", "Web", "Wallpaper", "HellTweaks");
-        string winPath = @"C:\Windows\Web\Wallpaper\HellTweaks\" + fileName;
+        string destDir = Path.Combine(mountDir, "Windows", "Web", "Wallpaper", "HCW");
+        string winPath = @"C:\Windows\Web\Wallpaper\HCW\" + fileName;
 
         if (Live)
         {

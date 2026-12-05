@@ -1,4 +1,4 @@
-# Hell Tweaks
+# Hell Create Windows
 
 Конструктор кастомных сборок Windows 11 на **C# / WPF / .NET 10**.
 
@@ -30,6 +30,8 @@
 dotnet build src/HellTweaks/HellTweaks.csproj -c Release
 dotnet publish src/HellTweaks/HellTweaks.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
+
+Готовый файл: `src\HellTweaks\bin\Release\net10.0-windows\win-x64\publish\hcw.exe`
 
 ## Ожидаемый размер
 

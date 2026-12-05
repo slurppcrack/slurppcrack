@@ -8,7 +8,7 @@ public static class ProfileStore
 {
     public static string ProfilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "HellTweaks",
+        "HCW",
         "profile.json");
 
     public static BuildProfile Load()

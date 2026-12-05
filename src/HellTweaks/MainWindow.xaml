@@ -1,7 +1,7 @@
 <Window x:Class="HellTweaks.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Hell Tweaks"
+        Title="Hell Create Windows"
         Width="1200" Height="800" MinWidth="1000" MinHeight="680"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource BgBrush}"
@@ -24,7 +24,7 @@
                             <DropShadowEffect BlurRadius="14" ShadowDepth="0" Color="#E4553D" Opacity="0.6" />
                         </TextBlock.Effect>
                     </TextBlock>
-                    <TextBlock Text="TWEAKS" FontSize="24" FontWeight="Bold" Margin="2,-8,0,0" />
+                    <TextBlock Text="CREATE WINDOWS" FontSize="18" FontWeight="Bold" Margin="2,-8,0,0" />
                     <TextBlock Text="конструктор сборок Windows 11" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="2,6,0,0" />
                 </StackPanel>
 
@@ -75,7 +75,7 @@
                             <ComboBox x:Name="EditionCombo" DisplayMemberPath="Display" />
 
                             <TextBlock Style="{StaticResource Hint}"
-                                       Text="Образ скачивается только с официальной страницы Microsoft (или через Media Creation Tool). Hell Tweaks не содержит и не скачивает образы из сторонних источников." />
+                                       Text="Образ скачивается только с официальной страницы Microsoft (или через Media Creation Tool). Hell Create Windows не содержит и не скачивает образы из сторонних источников." />
                         </StackPanel>
                     </Border>
 
@@ -200,7 +200,7 @@
                             <TextBlock Text="Введите свой ключ Windows 11. Он будет подставлен в автоустановку и НЕ сохраняется на диск." Style="{StaticResource Hint}" Margin="0,0,0,12" />
                             <TextBox x:Name="KeyBox" />
                             <TextBlock Style="{StaticResource Hint}"
-                                       Text="Hell Tweaks не содержит обходов активации, KMS-скриптов и bat-файлов для взлома лицензии. Активация должна быть законной: ключ покупается у Microsoft или у официального продавца, либо используется цифровая лицензия, привязанная к вашему аккаунту." />
+                                       Text="Hell Create Windows не содержит обходов активации, KMS-скриптов и bat-файлов для взлома лицензии. Активация должна быть законной: ключ покупается у Microsoft или у официального продавца, либо используется цифровая лицензия, привязанная к вашему аккаунту." />
                             <Button Content="Открыть параметры активации Windows" Margin="0,16,0,0" HorizontalAlignment="Left" Click="OpenActivation_Click" />
                         </StackPanel>
                     </Border>

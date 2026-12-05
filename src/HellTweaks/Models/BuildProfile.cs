@@ -10,17 +10,17 @@ public enum CompressionMode
     Max,
 }
 
-/// <summary>Все настройки одной сборки. Сохраняется в %APPDATA%\HellTweaks\profile.json.</summary>
+/// <summary>Все настройки одной сборки. Сохраняется в %APPDATA%\HCW\profile.json.</summary>
 public sealed class BuildProfile
 {
     // Источник и пути
     public string SourceIso { get; set; } = "";
     public string WorkDir { get; set; } = System.IO.Path.Combine(
         System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData),
-        "HellTweaks", "work");
+        "HCW", "work");
     public string OutputIso { get; set; } = System.IO.Path.Combine(
         System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop),
-        "HellTweaks_Custom.iso");
+        "HCW_Custom.iso");
     public int EditionIndex { get; set; } = 1;
 
     // Удаление компонентов (Id из DebloatCatalog)

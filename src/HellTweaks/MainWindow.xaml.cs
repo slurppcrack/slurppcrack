@@ -45,7 +45,7 @@ public partial class MainWindow : Window
         {
             var answer = MessageBox.Show(this,
                 "Сборка ещё выполняется. Прервать и закрыть программу?",
-                "Hell Tweaks", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                "Hell Create Windows", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (answer != MessageBoxResult.Yes)
             {
                 e.Cancel = true;
@@ -174,7 +174,7 @@ public partial class MainWindow : Window
             if (supported.Count == 0)
             {
                 EditionCombo.ItemsSource = null;
-                ShowError($"Этот образ — сборка {editions[0].Build}. Hell Tweaks работает только с Windows 11 " +
+                ShowError($"Этот образ — сборка {editions[0].Build}. Hell Create Windows работает только с Windows 11 " +
                           $"{VersionPolicy.MinVersionName} (сборка {VersionPolicy.MinBuild}) и новее. " +
                           "Скачайте актуальный образ с официального сайта Microsoft.");
                 return;
@@ -300,7 +300,7 @@ public partial class MainWindow : Window
             var answer = MessageBox.Show(this,
                 "Сборка изменит только рабочую копию образа и создаст новый ISO.\n" +
                 "Исходный ISO не изменяется. Продолжить?",
-                "Hell Tweaks", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                "Hell Create Windows", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (answer != MessageBoxResult.Yes)
                 return;
         }
@@ -317,7 +317,7 @@ public partial class MainWindow : Window
 
             MessageBox.Show(this,
                 dryRun ? "Тестовый прогон завершён. Ничего не изменено." : $"Сборка готова:\n{_profile.OutputIso}",
-                "Hell Tweaks", MessageBoxButton.OK, MessageBoxImage.Information);
+                "Hell Create Windows", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (OperationCanceledException)
         {
@@ -366,6 +366,6 @@ public partial class MainWindow : Window
     private void ShowError(string message)
     {
         Log("ОШИБКА: " + message);
-        MessageBox.Show(this, message, "Hell Tweaks", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show(this, message, "Hell Create Windows", MessageBoxButton.OK, MessageBoxImage.Error);
     }
 }

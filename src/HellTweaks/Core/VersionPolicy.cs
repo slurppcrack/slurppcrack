@@ -23,6 +23,6 @@ public static class VersionPolicy
         if (!IsSupported(edition))
             throw new UnsupportedImageException(
                 $"Сборка {edition.Build} не поддерживается. Минимальная версия — Windows 11 {MinVersionName} " +
-                $"(сборка {MinBuild}). Версия 24H2 и более ранние в Hell Tweaks недоступны.");
+                $"(сборка {MinBuild}). Версия 24H2 и более ранние в Hell Create Windows недоступны.");
     }
 }

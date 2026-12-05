@@ -7,14 +7,13 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <AssemblyName>HellTweaks</AssemblyName>
+    <AssemblyName>hcw</AssemblyName>
     <RootNamespace>HellTweaks</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>0.2.0</Version>
-    <Product>Hell Tweaks</Product>
+    <Product>Hell Create Windows (hcw)</Product>
     <Description>Конструктор кастомных сборок Windows 11 (25H2+)</Description>
     <TargetPlatformVersion>10.0.19041.0</TargetPlatformVersion>
-    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
