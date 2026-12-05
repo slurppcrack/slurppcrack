@@ -5,12 +5,21 @@ namespace HellTweaks;
 
 public partial class App : Application
 {
+    private bool _crashReported;
+
     protected override void OnStartup(StartupEventArgs e)
     {
         // Без этого необработанное исключение просто закрывает окно без сообщения.
         DispatcherUnhandledException += (_, args) =>
         {
             LogCrash(args.Exception);
+            // Ошибка может повторяться при каждой перерисовке: показываем только первое окно.
+            if (_crashReported)
+            {
+                args.Handled = true;
+                return;
+            }
+            _crashReported = true;
             MessageBox.Show(
                 "Hell Create Windows столкнулась с ошибкой:\n\n" + args.Exception.Message +
                 "\n\nПолный текст записан в файл:\n" + CrashLogPath,

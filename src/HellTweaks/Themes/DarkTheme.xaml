@@ -23,6 +23,7 @@
     <SolidColorBrush x:Key="EmberBrush" Color="{StaticResource EmberColor}" />
     <SolidColorBrush x:Key="WarnBrush" Color="{StaticResource Warn}" />
     <SolidColorBrush x:Key="InputBrush" Color="{StaticResource InputBg}" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="{StaticResource CardBorder}" />
     <SolidColorBrush x:Key="BorderBrush" Color="#4A4B54" />
 
     <LinearGradientBrush x:Key="BgBrush" StartPoint="0,0" EndPoint="1,1">
@@ -76,7 +77,7 @@
 
     <Style x:Key="Card" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource CardBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource CardBorder}" />
+        <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="14" />
         <Setter Property="Padding" Value="20" />

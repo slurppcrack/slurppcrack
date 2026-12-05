@@ -32,7 +32,7 @@
                     <Border Style="{StaticResource Row}" Padding="12">
                         <StackPanel>
                             <TextBlock Text="Минимальная версия" Style="{StaticResource Label}" />
-                            <TextBlock Text="Windows 11 25H2 (сборка 26200)" FontWeight="SemiBold" />
+                            <TextBlock Text="Windows 11 25H2 (сборка 26200)" FontWeight="SemiBold" TextWrapping="Wrap" />
                             <TextBlock Text="24H2 и более ранние не поддерживаются" Foreground="{StaticResource WarnBrush}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
