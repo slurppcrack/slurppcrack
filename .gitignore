@@ -17,6 +17,11 @@ UnrealProject/Intermediate/
 UnrealProject/Saved/
 UnrealProject/DerivedDataCache/
 UnrealProject/Build/
+UnrealWebSlinger/Binaries/
+UnrealWebSlinger/Intermediate/
+UnrealWebSlinger/Saved/
+UnrealWebSlinger/DerivedDataCache/
+UnrealWebSlinger/Build/
 *.sln
 *.VC.db
 .vs/
