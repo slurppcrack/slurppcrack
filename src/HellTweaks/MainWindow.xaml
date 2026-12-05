@@ -1,0 +1,247 @@
+<Window x:Class="HellTweaks.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hell Create Windows"
+        Width="1120" Height="740" MinWidth="960" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}"
+        Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="232" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== Навигация ===== -->
+        <Border Grid.Column="0" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="20,32,20,28">
+                <StackPanel DockPanel.Dock="Top" Margin="8,0,0,40">
+                    <TextBlock Text="Hell Create Windows" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock Text="сборки Windows 11" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom">
+                    <TextBlock x:Name="StatusText" Text="Готово" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="8,0,0,0" />
+                </StackPanel>
+
+                <StackPanel>
+                    <RadioButton x:Name="NavSource" Tag="Source" Content="Образ" GroupName="Nav" Style="{StaticResource NavButton}" Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavComponents" Tag="Components" Content="Компоненты" GroupName="Nav" Style="{StaticResource NavButton}" Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavInstall" Tag="Install" Content="Установка" GroupName="Nav" Style="{StaticResource NavButton}" Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavCustomize" Tag="Customize" Content="Оформление" GroupName="Nav" Style="{StaticResource NavButton}" Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavActivation" Tag="Activation" Content="Активация" GroupName="Nav" Style="{StaticResource NavButton}" Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavBuild" Tag="Build" Content="Сборка" GroupName="Nav" Style="{StaticResource NavButton}" Checked="Nav_Checked" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== Страницы ===== -->
+        <Grid Grid.Column="1" Margin="56,48,56,40">
+
+            <!-- Образ -->
+            <ScrollViewer x:Name="PageSource" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="Образ" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource PageSubtitle}"
+                               Text="Выберите ISO Windows 11 25H2 или новее. Исходный файл не изменяется." />
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="ISO-файл" Style="{StaticResource Label}" />
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="Обзор" Margin="10,0,0,14" Click="BrowseIso_Click" />
+                                <TextBox x:Name="IsoBox" />
+                            </DockPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource PrimaryButton}" Content="Скачать Windows 11" Click="DownloadWindows_Click" />
+                                <Button Content="Прочитать редакции" Margin="12,0,0,0" Click="Inspect_Click" />
+                                <Button Content="Страница Microsoft" Margin="12,0,0,0" Click="Download_Click" />
+                            </StackPanel>
+                            <ProgressBar x:Name="DownloadBar" Maximum="100" Visibility="Collapsed" Margin="0,18,0,0" />
+                            <TextBlock Style="{StaticResource Hint}"
+                                       Text="Откроется официальный Media Creation Tool от Microsoft. В нём выберите язык, редакцию и «ISO-файл». Образ скачивается с серверов Microsoft. Если сохраните его в «Загрузки» или на рабочий стол, программа найдёт его сама." />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Редакция" Style="{StaticResource SectionTitle}" />
+                            <ListBox x:Name="EditionList" DisplayMemberPath="Display" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Компоненты -->
+            <Grid x:Name="PageComponents" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Компоненты" Style="{StaticResource PageTitle}" />
+                <TextBlock Grid.Row="1" Style="{StaticResource PageSubtitle}"
+                           Text="Что удалить из образа. Игровые приложения Xbox по умолчанию сохраняются." />
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,18">
+                    <Button Content="Рекомендуемые" Click="SelectRecommended_Click" />
+                    <Button Content="Ничего" Margin="8,0,0,0" Click="SelectNone_Click" />
+                    <Button Content="Все" Margin="8,0,0,0" Click="SelectAll_Click" />
+                </StackPanel>
+                <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="ComponentsList" Margin="0,0,16,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Row}">
+                                    <DockPanel>
+                                        <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="Medium" />
+                                                <TextBlock Text="{Binding KindText}" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="10,2,0,0" />
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Description}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- Установка -->
+            <ScrollViewer x:Name="PageInstall" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="Установка" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource PageSubtitle}"
+                               Text="Установка без вопросов: язык, регион, аккаунт Microsoft и сбор данных не запрашиваются." />
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Параметры" Style="{StaticResource SectionTitle}" />
+                            <CheckBox x:Name="ChkFastOobe" Content="Пропускать OOBE без вопросов" />
+                            <CheckBox x:Name="ChkTelemetry" Content="Отключить телеметрию" />
+                            <CheckBox x:Name="ChkCortana" Content="Отключить Bing и Cortana в поиске" />
+                            <CheckBox x:Name="ChkAutoPart" Content="Авторазметка диска 0" Foreground="{StaticResource WarnBrush}" />
+                            <TextBlock Style="{StaticResource Hint}" Foreground="{StaticResource WarnBrush}"
+                                       Text="Авторазметка полностью стирает диск 0. Включайте только на чистом диске." />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Учётная запись" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="Имя локального пользователя" Style="{StaticResource Label}" />
+                            <TextBox x:Name="AccountBox" />
+                            <TextBlock Text="Имя компьютера (* — случайное)" Style="{StaticResource Label}" />
+                            <TextBox x:Name="ComputerBox" />
+                            <TextBlock Style="{StaticResource Hint}"
+                                       Text="Учётная запись создаётся без пароля. Пароль можно задать после установки." />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Оформление -->
+            <ScrollViewer x:Name="PageCustomize" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="Оформление" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource PageSubtitle}"
+                               Text="Обои для новых пользователей и папки на диске C:." />
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Обои" Style="{StaticResource SectionTitle}" />
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="Выбрать" Margin="10,0,0,14" Click="BrowseWallpaper_Click" />
+                                <TextBox x:Name="WallpaperBox" TextChanged="WallpaperBox_TextChanged" />
+                            </DockPanel>
+                            <Border CornerRadius="10" Height="220" Background="#0E0E10" BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                                <Grid>
+                                    <Image x:Name="WallpaperPreview" Stretch="UniformToFill" />
+                                    <TextBlock x:Name="WallpaperPlaceholder" Text="Превью" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Папки на диске C:" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="По одной папке в строке" Style="{StaticResource Label}" />
+                            <TextBox x:Name="FoldersBox" AcceptsReturn="True" Height="120" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Активация -->
+            <ScrollViewer x:Name="PageActivation" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="Активация" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource PageSubtitle}"
+                               Text="Необязательно. Ключ подставляется в установку и на диск не сохраняется." />
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="Ключ продукта" Style="{StaticResource SectionTitle}" />
+                            <TextBox x:Name="KeyBox" />
+                            <TextBlock Style="{StaticResource Hint}"
+                                       Text="Программа не содержит обходов активации и KMS-скриптов. Используйте купленный ключ или цифровую лицензию." />
+                            <Button Content="Параметры активации Windows" Margin="0,18,0,0" HorizontalAlignment="Left" Click="OpenActivation_Click" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Сборка -->
+            <Grid x:Name="PageBuild" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Сборка" Style="{StaticResource PageTitle}" />
+                <TextBlock Grid.Row="1" Style="{StaticResource PageSubtitle}"
+                           Text="Сжатие, очистка и создание нового ISO. Тестовый режим ничего не меняет." />
+
+                <Border Grid.Row="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Выходной ISO" Style="{StaticResource Label}" />
+                        <TextBox x:Name="OutputBox" />
+                        <TextBlock Text="Рабочая папка (нужно 2–3× размер ISO)" Style="{StaticResource Label}" />
+                        <TextBox x:Name="WorkBox" />
+
+                        <TextBlock Text="Сжатие" Style="{StaticResource Label}" Margin="0,4,0,8" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <RadioButton x:Name="RbRecovery" Content="Recovery · минимальный размер" GroupName="Compression" IsChecked="True" Margin="0,0,28,0" />
+                            <RadioButton x:Name="RbMax" Content="Max · быстрее распаковка" GroupName="Compression" />
+                        </StackPanel>
+
+                        <CheckBox x:Name="ChkCleanup" Content="Очистить WinSxS (/ResetBase)" IsChecked="True" />
+                        <CheckBox x:Name="ChkDryRun" Content="Тестовый режим" IsChecked="True" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                            <Button x:Name="StartButton" Style="{StaticResource PrimaryButton}" Content="Собрать ISO" Click="StartBuild_Click" />
+                            <Button x:Name="CancelButton" Content="Отмена" Margin="10,0,0,0" IsEnabled="False" Click="Cancel_Click" />
+                        </StackPanel>
+                        <ProgressBar x:Name="BusyBar" IsIndeterminate="False" Visibility="Collapsed" Margin="0,16,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="3" Background="#0E0E10" CornerRadius="12" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="4">
+                    <TextBox x:Name="LogBox" IsReadOnly="True" Background="Transparent" BorderThickness="0"
+                             FontFamily="Consolas" FontSize="12" TextWrapping="NoWrap"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                             Margin="0" Padding="14" Foreground="#A9A9B0" />
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
