@@ -203,6 +203,42 @@ public partial class MainWindow : Window
         }
     }
 
+    private async void DownloadWindows_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            DownloadBar.Visibility = Visibility.Visible;
+            DownloadBar.Value = 0;
+            StatusText.Text = "Скачивание Media Creation Tool…";
+
+            var progress = new Progress<double>(v => DownloadBar.Value = v);
+            string toolPath = await MediaCreationTool.DownloadAsync(progress, CancellationToken.None);
+
+            StatusText.Text = "Запуск Media Creation Tool…";
+            DateTime started = DateTime.Now;
+            await MediaCreationTool.RunAsync(toolPath, CancellationToken.None);
+
+            string? iso = MediaCreationTool.FindRecentIso(started);
+            if (iso is not null)
+            {
+                IsoBox.Text = iso;
+                StatusText.Text = "Найден ISO: " + Path.GetFileName(iso);
+            }
+            else
+            {
+                StatusText.Text = "ISO не найден в «Загрузки» или на рабочем столе. Выберите файл вручную.";
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowError("Загрузка не выполнена: " + ex.Message);
+        }
+        finally
+        {
+            DownloadBar.Visibility = Visibility.Collapsed;
+        }
+    }
+
     private void Download_Click(object sender, RoutedEventArgs e)
     {
         try

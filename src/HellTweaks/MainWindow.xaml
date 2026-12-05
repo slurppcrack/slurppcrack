@@ -56,9 +56,13 @@
                                 <TextBox x:Name="IsoBox" />
                             </DockPanel>
                             <StackPanel Orientation="Horizontal">
-                                <Button Style="{StaticResource PrimaryButton}" Content="Прочитать редакции" Click="Inspect_Click" />
+                                <Button Style="{StaticResource PrimaryButton}" Content="Скачать Windows 11" Click="DownloadWindows_Click" />
+                                <Button Content="Прочитать редакции" Margin="12,0,0,0" Click="Inspect_Click" />
                                 <Button Content="Страница Microsoft" Margin="12,0,0,0" Click="Download_Click" />
                             </StackPanel>
+                            <ProgressBar x:Name="DownloadBar" Maximum="100" Visibility="Collapsed" Margin="0,18,0,0" />
+                            <TextBlock Style="{StaticResource Hint}"
+                                       Text="Откроется официальный Media Creation Tool от Microsoft. В нём выберите язык, редакцию и «ISO-файл». Образ скачивается с серверов Microsoft. Если сохраните его в «Загрузки» или на рабочий стол, программа найдёт его сама." />
                         </StackPanel>
                     </Border>
 
