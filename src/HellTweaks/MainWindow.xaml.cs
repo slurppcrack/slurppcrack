@@ -34,9 +34,17 @@ public partial class MainWindow : Window
             ["Build"] = PageBuild,
         };
 
-        _profile = ProfileStore.Load();
-        SyncToUi(_profile);
-        NavSource.IsChecked = true;
+        try
+        {
+            _profile = ProfileStore.Load();
+            SyncToUi(_profile);
+            NavSource.IsChecked = true;
+        }
+        catch (Exception ex)
+        {
+            App.LogCrash(ex);
+            ShowError("Ошибка при запуске: " + ex.Message);
+        }
     }
 
     private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
