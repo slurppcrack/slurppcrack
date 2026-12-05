@@ -102,7 +102,8 @@ public partial class MainWindow : Window
         WallpaperBox.Text = p.WallpaperPath;
         FoldersBox.Text = string.Join(Environment.NewLine, p.Folders);
 
-        CompressionCombo.SelectedIndex = p.Compression == CompressionMode.Max ? 1 : 0;
+        RbMax.IsChecked = p.Compression == CompressionMode.Max;
+        RbRecovery.IsChecked = p.Compression != CompressionMode.Max;
         ChkCleanup.IsChecked = p.CleanupWinSxS;
 
         _components = DebloatCatalog.All
@@ -117,7 +118,7 @@ public partial class MainWindow : Window
         _profile.SourceIso = IsoBox.Text.Trim();
         _profile.WorkDir = WorkBox.Text.Trim();
         _profile.OutputIso = OutputBox.Text.Trim();
-        if (EditionCombo.SelectedItem is ImageEdition edition)
+        if (EditionList.SelectedItem is ImageEdition edition)
             _profile.EditionIndex = edition.Index;
 
         _profile.RemovedComponentIds = _components.Where(c => c.IsSelected).Select(c => c.Item.Id).ToList();
@@ -138,7 +139,7 @@ public partial class MainWindow : Window
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
 
-        _profile.Compression = CompressionCombo.SelectedIndex == 1 ? CompressionMode.Max : CompressionMode.Recovery;
+        _profile.Compression = RbMax.IsChecked == true ? CompressionMode.Max : CompressionMode.Recovery;
         _profile.CleanupWinSxS = ChkCleanup.IsChecked == true;
 
         // Ключ берётся из поля, но в профиль на диск не попадает (см. [JsonIgnore]).
@@ -181,15 +182,15 @@ public partial class MainWindow : Window
             var supported = editions.Where(VersionPolicy.IsSupported).ToList();
             if (supported.Count == 0)
             {
-                EditionCombo.ItemsSource = null;
+                EditionList.ItemsSource = null;
                 ShowError($"Этот образ — сборка {editions[0].Build}. Hell Create Windows работает только с Windows 11 " +
                           $"{VersionPolicy.MinVersionName} (сборка {VersionPolicy.MinBuild}) и новее. " +
                           "Скачайте актуальный образ с официального сайта Microsoft.");
                 return;
             }
 
-            EditionCombo.ItemsSource = supported;
-            EditionCombo.SelectedItem = supported.FirstOrDefault(x => x.Index == _profile.EditionIndex) ?? supported[0];
+            EditionList.ItemsSource = supported;
+            EditionList.SelectedItem = supported.FirstOrDefault(x => x.Index == _profile.EditionIndex) ?? supported[0];
             Log($"Найдено редакций: {supported.Count}");
         }
         catch (Exception ex)
